@@ -382,6 +382,12 @@ const form = document.getElementById('form');
 const submitBtn = form.querySelector('button[type="submit"]');
 const formStatus = document.getElementById('formStatus');
 
+const userNameInput = document.getElementById('userName');
+
+userNameInput.addEventListener('input', () => {
+    userNameInput.value = userNameInput.value.replace(/[^А-Яа-яЁёA-Za-z\s\-]/g, '');
+});
+
 form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const formData = new FormData(form);

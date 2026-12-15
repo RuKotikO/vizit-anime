@@ -397,7 +397,11 @@
 
                     <div class="form-group">
                         <label for="userName">Ваше имя</label>
-                        <input type="text" id="userName" name="name" placeholder="Например: Наофуми Иватани" required>
+                        <input type="text" id="userName" name="name" 
+                            placeholder="Например: Наофуми Иватани" 
+                            pattern="^[А-Яа-яЁёA-Za-z\s\-]+$" 
+                            title="Используйте только буквы, пробел или дефис" 
+                            required>
                     </div>
 
                     <div class="form-group">
