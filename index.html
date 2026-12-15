@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рафталия | Меч Героя Щита — Фан-портал</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link href="https://googleapis.com" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Канвас для лепестков сакуры и искр -->
+    <canvas id="particlesCanvas" class="particles-canvas"></canvas>
+
+    <!-- Шапка с бургер-меню -->
+    <header class="header">
+        <a href="#" class="header__logo">RAPHTALIA</a>
+        <nav class="header__nav" id="navMenu">
+            <a href="#about" class="header__link">Досье</a>
+            <a href="#stats" class="header__link">Статы</a>
+            <a href="#timeline" class="header__link">Эволюция</a>
+            <a href="#gallery" class="header__link">Галерея</a>
+            <a href="#arsenal" class="header__link">Арсенал</a>
+            <a href="#battle" class="header__link">Отразить Волну</a>
+            <a href="#quiz" class="header__link">Тест в отряд</a>
+            <a href="#feedback" class="header__link">Связаться</a>
+        </nav>
+        <button class="header__burger" id="burgerBtn" aria-label="Открыть меню">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <main>
+        <!-- 1. Главный экран -->
+        <section class="hero">
+            <div class="hero__content">
+                <span class="hero__subtitle">Полулюдь-енот • Верный меч Героя Щита</span>
+                <h1 class="hero__title">Рафталия</h1>
+                <p class="hero__desc">
+                    «Я ваш меч, господин Наофуми. Куда бы вы ни пошли, я последую за вами и расчищу путь».
+                </p>
+                <div class="hero__actions">
+                    <a href="#stats" class="btn btn--primary">Открыть статус</a>
+                    <button id="katanaModeBtn" class="btn btn--secondary">🌸 Режим Героя Катаны</button>
+                </div>
+            </div>
+            <div class="hero__media">
+                <div class="hero__frame">
+                    <img id="heroImg" src="assets/hero-default.jpg" onerror="this.src='https://placehold.co'" alt="Рафталия">
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Досье и Дневник спутника (вкладки) -->
+        <section id="about" class="section">
+            <h2 class="section__title">Досье и хроники спутника</h2>
+            <div class="tabs">
+                <div class="tabs__controls">
+                    <button class="tabs__btn tabs__btn--active" data-tab="dossier">Анкета героя</button>
+                    <button class="tabs__btn" data-tab="naofumi">Наофуми Иватани</button>
+                    <button class="tabs__btn" data-tab="filo">Фило и отряд</button>
+                    <button class="tabs__btn" data-tab="lurolona">Деревня Луролона</button>
+                </div>
+                <div class="tabs__content">
+                    <div class="tabs__pane tabs__pane--active" id="tab-dossier">
+                        <div class="grid-2">
+                            <div class="card">
+                                <h3 class="card__title">Основные данные</h3>
+                                <ul class="card__list">
+                                    <li><strong>Раса:</strong> Полулюдь (Енот / Тануки)</li>
+                                    <li><strong>Возраст:</strong> 10 лет (внешне ~18–20 из-за роста уровня)</li>
+                                    <li><strong>Класс:</strong> Авангард, мечник, Герой Вассальной Катаны</li>
+                                    <li><strong>Стихия:</strong> Магия Света и Тьмы (иллюзии)</li>
+                                </ul>
+                            </div>
+                            <div class="card">
+                                <h3 class="card__title">Характер и принципы</h3>
+                                <p class="card__text">
+                                    Пройдя через ужасы первой Волны и рабство, Рафталия обрела новую жизнь благодаря Наофуми. Из робкой девочки она превратилась в благородную, рассудительную и бесстрашную воительницу, ставшей совестью и моральной опорой Героя Щита.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tabs__pane" id="tab-naofumi">
+                        <div class="card">
+                            <h3 class="card__title">Связь с Героем Щита</h3>
+                            <p class="card__text">Наофуми выкупил больную и напуганную Рафталию у работорговца, вылечил её и научил выживать в жестоком мире. Даже когда с неё сняли проклятую печать раба, она добровольно вернула её как символ абсолютного доверия и верности.</p>
+                        </div>
+                    </div>
+                    <div class="tabs__pane" id="tab-filo">
+                        <div class="card">
+                            <h3 class="card__title">Боевое братство с Фило</h3>
+                            <p class="card__text">С появлением филориала Фило в отряде Рафталия взяла на себя роль старшей сестры. Несмотря на постоянное соперничество за внимание Наофуми, в бою они действуют как единый слаженный механизм.</p>
+                        </div>
+                    </div>
+                    <div class="tabs__pane" id="tab-lurolona">
+                        <div class="card">
+                            <h3 class="card__title">Родина — Деревня Луролона</h3>
+                            <p class="card__text">Мирная прибрежная деревня полулюдей, разрушенная первой Волной Бедствия. Позже Наофуми выкупил эти земли и начал их восстановление, исполнив заветную мечту Рафталии о доме, где все могут жить свободно.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Интерактивный RPG-статус экран -->
+        <section id="stats" class="section section--alt">
+            <h2 class="section__title">Магический статус-экран</h2>
+            <div class="stats-box">
+                <div class="stats-box__header">
+                    <div>
+                        <span class="stats-box__label">Текущий этап прокачки:</span>
+                        <h3 id="stageTitle" class="stats-box__rank">Ур. 42 — Мечник Героя Щита</h3>
+                    </div>
+                    <div class="stats-box__buttons">
+                        <button class="btn btn--small btn--outline" data-stage="0">Ур. 10 (Начало)</button>
+                        <button class="btn btn--small btn--primary" data-stage="1">Ур. 42 (Мечник)</button>
+                        <button class="btn btn--small btn--outline" data-stage="2">Ур. 85 (Герой Катаны)</button>
+                    </div>
+                </div>
+
+                <div class="stats-bars">
+                    <div class="stat-item">
+                        <div class="stat-item__top"><span>⚔️ Физическая атака</span><span id="valAtk">74 / 100</span></div>
+                        <div class="stat-item__track"><div id="barAtk" class="stat-item__fill" style="width: 74%"></div></div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-item__top"><span>⚡ Скорость и уклонение</span><span id="valSpd">82 / 100</span></div>
+                        <div class="stat-item__track"><div id="barSpd" class="stat-item__fill" style="width: 82%"></div></div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-item__top"><span>✨ Магия иллюзий (Свет/Тьма)</span><span id="valMag">65 / 100</span></div>
+                        <div class="stat-item__track"><div id="barMag" class="stat-item__fill" style="width: 65%"></div></div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-item__top"><span>🛡️ Верность и боевой дух</span><span id="valLoy">100 / 100</span></div>
+                        <div class="stat-item__track"><div id="barLoy" class="stat-item__fill" style="width: 100%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Интерактивная 3D-галерея (Карусель + Лайтбокс) -->
+        <section id="gallery" class="section section--alt">
+            <h2 class="section__title">Галерея образов</h2>
+
+            <div class="carousel">
+                <button class="carousel__arrow carousel__arrow--prev" id="prevSlideBtn" aria-label="Предыдущий кадр">❮</button>
+
+                <div class="carousel__track" id="carouselTrack">
+                    <div class="carousel__slide carousel__slide--active">
+                        <img src="assets/gallery-1.jpg" onerror="this.src='https://placehold.co'" alt="Боевая стойка с мечом">
+                        <div class="carousel__info">
+                            <span class="carousel__tag">1 Сезон • Авангард</span>
+                            <h3 class="carousel__caption">Боевая стойка с магическим мечом</h3>
+                        </div>
+                    </div>
+
+                    <div class="carousel__slide">
+                        <img src="assets/gallery-2.jpg" onerror="this.src='https://placehold.co'" alt="Традиционное одеяние жрицы Мико">
+                        <div class="carousel__info">
+                            <span class="carousel__tag">2 Сезон • Куту</span>
+                            <h3 class="carousel__caption">Традиционное одеяние жрицы Мико</h3>
+                        </div>
+                    </div>
+
+                    <div class="carousel__slide">
+                        <img src="assets/gallery-3.jpg" onerror="this.src='https://placehold.co'" alt="Редкие минуты спокойствия">
+                        <div class="carousel__info">
+                            <span class="carousel__tag">Повседневность • Отряд</span>
+                            <h3 class="carousel__caption">Редкие минуты спокойствия в пути</h3>
+                        </div>
+                    </div>
+
+                    <div class="carousel__slide">
+                        <img src="assets/gallery-4.jpg" onerror="this.src='https://placehold.co'" alt="Избранная Вассальной Катаной">
+                        <div class="carousel__info">
+                            <span class="carousel__tag">2 Сезон • Вассальное оружие</span>
+                            <h3 class="carousel__caption">Избранная духом Вассальной Катаны</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="carousel__arrow carousel__arrow--next" id="nextSlideBtn" aria-label="Следующий кадр">❯</button>
+            </div>
+
+            <div class="carousel__dots" id="carouselDots"></div>
+        </section>
+
+
+        <!-- 5. Интерактивный таймлайн эволюции -->
+        <section id="timeline" class="section">
+            <h2 class="section__title">Путь становления</h2>
+            <div class="timeline">
+                <div class="timeline__steps">
+                    <button class="timeline__step timeline__step--active" data-step="0">1. Спасение</button>
+                    <button class="timeline__step" data-step="1">2. Первый меч</button>
+                    <button class="timeline__step" data-step="2">3. Испытание</button>
+                    <button class="timeline__step" data-step="3">4. Вассальная Катана</button>
+                </div>
+                <div class="timeline__card card">
+                    <span id="stepSeason" class="hero__subtitle">1 Сезон • Серия 2</span>
+                    <h3 id="stepHeading" class="card__title">Встреча в шатре работорговца</h3>
+                    <p id="stepText" class="card__text">Измученная болезнью и страхом перед монстрами Волны, маленькая Рафталия получает от Наофуми лекарство, еду и свой первый игрушечный мяч. С этого момента начинается её путь преодоления страха.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Арсенал и гримуар магии (фильтры + модальное окно) -->
+        <section id="arsenal" class="section section--alt">
+            <h2 class="section__title">Арсенал и гримуар магии</h2>
+            <div class="gallery-filters">
+                <button class="filter-btn" data-filter="sword">Холодное оружие</button>
+                <button class="filter-btn" data-filter="magic">Магия Света и Тьмы</button>
+                <button class="filter-btn" data-filter="katana">Техники Катаны</button>
+            </div>
+
+            <div class="arsenal-grid">
+                <div class="arsenal-card" data-category="sword"
+                     data-name="Магический железный меч"
+                     data-type="Холодное оружие • Ранг B"
+                     data-mana="10 MP за удар"
+                     data-debut="1 Сезон, Серия 6"
+                     data-desc="Выкованный старым оружейником Эльхартом клинок с магической проводимостью. Позволяет накладывать заклинания Света и Тьмы прямо на лезвие.">
+                    <div class="arsenal-card__icon">⚔️</div>
+                    <span class="arsenal-card__badge">Оружие • Ранг B</span>
+                    <h3 class="arsenal-card__title">Магический железный меч</h3>
+                    <p class="arsenal-card__hint">Нажмите, чтобы открыть свиток →</p>
+                </div>
+
+                <div class="arsenal-card" data-category="sword"
+                     data-name="Клинок Маны (Mana Blade)"
+                     data-type="Призывное оружие • Ранг A"
+                     data-mana="35 MP при создании"
+                     data-debut="1 Сезон, Серия 15"
+                     data-desc="Нематериальный клинок из чистой магической энергии, способный поражать призраков, нежить и астральных существ, неуязвимых для обычной стали.">
+                    <div class="arsenal-card__icon">🗡️</div>
+                    <span class="arsenal-card__badge">Оружие • Ранг A</span>
+                    <h3 class="arsenal-card__title">Клинок Маны</h3>
+                    <p class="arsenal-card__hint">Нажмите, чтобы открыть свиток →</p>
+                </div>
+
+                <div class="arsenal-card" data-category="magic"
+                     data-name="Скрывающий мираж (Hide Mirage)"
+                     data-type="Магия Тьмы • Иллюзия"
+                     data-mana="25 MP"
+                     data-debut="1 Сезон, Серия 8"
+                     data-desc="Создаёт оптическую иллюзию, полностью скрывающую присутствие Рафталии и её союзников от глаз и магического чутья противников.">
+                    <div class="arsenal-card__icon">🌑</div>
+                    <span class="arsenal-card__badge">Магия Тьмы</span>
+                    <h3 class="arsenal-card__title">Скрывающий мираж</h3>
+                    <p class="arsenal-card__hint">Нажмите, чтобы открыть свиток →</p>
+                </div>
+
+                <div class="arsenal-card" data-category="magic"
+                     data-name="Фантомный двойник (Illusion Clone)"
+                     data-type="Магия Света и Тьмы • Обман"
+                     data-mana="40 MP"
+                     data-debut="1 Сезон, Серия 11"
+                     data-desc="Формирует реалистичную проекцию Рафталии, отвлекающую внимание врага в ближнем бою и открывающую брешь для решающего выпада.">
+                    <div class="arsenal-card__icon">✨</div>
+                    <span class="arsenal-card__badge">Магия Света/Тьмы</span>
+                    <h3 class="arsenal-card__title">Фантомный двойник</h3>
+                    <p class="arsenal-card__hint">Нажмите, чтобы открыть свиток →</p>
+                </div>
+
+                <div class="arsenal-card" data-category="katana"
+                     data-name="Вассальная Катана"
+                     data-type="Легендарное оружие • Ранг SSS"
+                     data-mana="Синхронизация духа"
+                     data-debut="2 Сезон, Серия 8"
+                     data-desc="Священное оружие параллельного мира, само избравшее Рафталию своим владельцем. Многократно усиливает скорость, реакцию и силу духа.">
+                    <div class="arsenal-card__icon">🌸</div>
+                    <span class="arsenal-card__badge">Вассальное оружие</span>
+                    <h3 class="arsenal-card__title">Вассальная Катана</h3>
+                    <p class="arsenal-card__hint">Нажмите, чтобы открыть свиток →</p>
+                </div>
+
+                <div class="arsenal-card" data-category="katana"
+                     data-name="Рассечение пустоты (Yin-Yang Slash)"
+                     data-type="Секретная техника • Ранг SS"
+                     data-mana="80 MP"
+                     data-debut="2 Сезон, Серия 12"
+                     data-desc="Молниеносный рывок в стойке жрицы Мико, объединяющий энергию Света и Тьмы в единый дуговой разрез, способный пробить магический барьер.">
+                    <div class="arsenal-card__icon">⚡</div>
+                    <span class="arsenal-card__badge">Техника Катаны</span>
+                    <h3 class="arsenal-card__title">Рассечение пустоты</h3>
+                    <p class="arsenal-card__hint">Нажмите, чтобы открыть свиток →</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6.1. Хроника сражений (по сезонам) -->
+        <section id="battles-log" class="section">
+            <h2 class="section__title">Хроника сражений</h2>
+            <div class="gallery-filters">
+                <button class="battle-filter-btn filter-btn--active" data-season="s1">1 Сезон</button>
+                <button class="battle-filter-btn" data-season="s2">2 Сезон</button>
+                <button class="battle-filter-btn" data-season="s3">3 Сезон</button>
+            </div>
+            <div class="grid-2" id="battlesGrid">
+                <div class="card battle-card" data-season="s1">
+                    <span class="arsenal-card__badge">1 Сезон • Серия 4</span>
+                    <h3 class="card__title">Двухголовый чёрный пёс</h3>
+                    <p class="card__text">Первый серьёзный бой с боссом Волны. Рафталия преодолела детскую травму и приняла на себя роль атакующего клинка в связке со Щитом Наофуми.</p>
+                </div>
+                <div class="card battle-card" data-season="s1">
+                    <span class="arsenal-card__badge">1 Сезон • Серия 20</span>
+                    <h3 class="card__title">Первосвященник Бальмус</h3>
+                    <p class="card__text">Сражение против армии Церкви Трёх Героев. Магия иллюзий Рафталии позволила дезориентировать вражеских магов и выиграть время для контратаки.</p>
+                </div>
+                <div class="card battle-card hidden" data-season="s2">
+                    <span class="arsenal-card__badge">2 Сезон • Серия 9</span>
+                    <h3 class="card__title">Кё Этнина (Владелец Книги)</h3>
+                    <p class="card__text">Решающая битва в параллельном мире. Избранная Вассальной Катаной, Рафталия на равных сразилась с узурпатором энергии Духа Черепахи.</p>
+                </div>
+                <div class="card battle-card hidden" data-season="s3">
+                    <span class="arsenal-card__badge">3 Сезон • Серия 6</span>
+                    <h3 class="card__title">Колизей Зельтбуля</h3>
+                    <p class="card__text">Подпольные гладиаторские бои за освобождение жителей деревни Луролона. Блестящая демонстрация скорости и тактического мастерства.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6.2. Пошаговая мини-игра «Отрази Волну» -->
+        <section id="battle" class="section section--alt">
+            <h2 class="section__title">Мини-игра: Отрази Волну</h2>
+            <div class="battle-arena card">
+                <div class="battle-arena__fighters">
+                    <div class="fighter-box">
+                        <h3 class="card__title">⚔️ Рафталия (Ур. 85)</h3>
+                        <div class="stat-item">
+                            <div class="stat-item__top"><span>HP (Здоровье)</span><span id="heroHpVal">100 / 100</span></div>
+                            <div class="stat-item__track"><div id="heroHpBar" class="stat-item__fill" style="width: 100%"></div></div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-item__top"><span>MP (Мана)</span><span id="heroMpVal">100 / 100</span></div>
+                            <div class="stat-item__track"><div id="heroMpBar" class="stat-item__fill stat-item__fill--mana" style="width: 100%"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="fighter-box">
+                        <h3 class="card__title" style="color: #ff5e7e;">👹 Пожиратель Душ (Босс)</h3>
+                        <div class="stat-item">
+                            <div class="stat-item__top"><span>HP Босса</span><span id="bossHpVal">120 / 120</span></div>
+                            <div class="stat-item__track"><div id="bossHpBar" class="stat-item__fill stat-item__fill--boss" style="width: 100%"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="battleLog" class="battle-arena__log">Волна началась! Выберите приём для атаки:</div>
+
+                <div class="battle-arena__controls" id="battleControls">
+                    <button class="btn btn--primary battle-move" data-move="slash">⚔️ Быстрый выпад (0 MP)</button>
+                    <button class="btn btn--secondary battle-move" data-move="illusion">✨ Иллюзия двойника (25 MP)</button>
+                    <button class="btn btn--primary battle-move" data-move="katana">🌸 Рассечение пустоты (45 MP)</button>
+                </div>
+                <button id="restartBattleBtn" class="btn btn--outline hidden" style="margin-top: 15px;">Начать бой заново</button>
+            </div>
+        </section>
+
+        <!-- 7. Мини-тест совместимости в отряд -->
+        <section id="quiz" class="section">
+            <h2 class="section__title">Возьмёт ли тебя Рафталия в отряд?</h2>
+            <div class="quiz-box card">
+                <div id="quizContent">
+                    <p id="quizQuestion" class="quiz-box__question">1. Как ты поведёшь себя, если на отряд напал босс Волны?</p>
+                    <div id="quizOptions" class="quiz-box__options">
+                        <button class="btn btn--outline quiz-option" data-points="35">Прикрою союзников и приму удар на себя</button>
+                        <button class="btn btn--outline quiz-option" data-points="25">Буду атаковать с фланга, выжидая момент</button>
+                        <button class="btn btn--outline quiz-option" data-points="5">Постараюсь сбежать и спасти свою шкуру</button>
+                    </div>
+                </div>
+                <div id="quizResult" class="quiz-result hidden">
+                    <h3 id="quizScoreTitle" class="card__title">Совместимость: 95%</h3>
+                    <p id="quizVerdict" class="card__text"></p>
+                    <button id="restartQuizBtn" class="btn btn--primary" style="margin-top: 15px;">Пройти тест заново</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Известные цитаты -->
+        <section id="quotes" class="section section--alt">
+            <h2 class="section__title">Известные цитаты</h2>
+            <div class="quote-box">
+                <p id="quoteText" class="quote-box__text">«Даже если весь мир отвернется от вас, я всегда буду на вашей стороне!»</p>
+                <button id="nextQuoteBtn" class="btn btn--primary">Следующая цитата</button>
+            </div>
+        </section>
+
+        <!-- 9. Форма обратной связи (Web3Forms API) -->
+        <section id="feedback" class="section">
+            <h2 class="section__title">Отправить послание в Мелромарк</h2>
+            <div class="feedback-container">
+                <form id="form" class="feedback-form">
+                    <input type="hidden" name="subject" value="Новое сообщение с сайта Рафталии">
+
+                    <div class="form-group">
+                        <label for="userName">Ваше имя</label>
+                        <input type="text" id="userName" name="name" placeholder="Например: Наофуми Иватани" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userEmail">Ваш Email</label>
+                        <input type="email" id="userEmail" name="email" placeholder="hero@melromarc.org" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="topic">Тема обращения</label>
+                        <select id="topic" name="topic">
+                            <option value="Предложение по сайту">Предложение по сайту</option>
+                            <option value="Вопрос о персонаже">Вопрос о персонаже</option>
+                            <option value="Сотрудничество">Сотрудничество</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Сообщение</label>
+                        <textarea id="message" name="message" rows="4" placeholder="Напишите ваше сообщение..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn--primary btn--full">Отправить сообщение</button>
+                    <div id="formStatus" class="form-status"></div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Универсальное модальное окно -->
+    <div id="lightboxModal" class="modal hidden">
+        <div class="modal__overlay" id="modalOverlay"></div>
+        <div class="modal__content photo-modal">
+            <button class="modal__close" id="modalClose">&times;</button>
+            <img id="modalImg" src="" alt="Просмотр">
+            <h3 id="modalTitle" class="photo-modal__caption" style="font-size: 1.3rem;"></h3>
+            <p id="modalCaption" class="card__text" style="margin-top: 8px;"></p>
+        </div>
+    </div>
+
+
+
+    <!-- Кнопка "Наверх" -->
+    <button id="scrollTopBtn" class="scroll-top" aria-label="Наверх">↑</button>
+
+    <footer class="footer">
+        <p>Фан-портал по вселенной «Восхождение Героя Щита» (Tate no Yuusha no Nariagari) • УП 11 • 2026</p>
+    </footer>
+
+    <script src="scripts/script.js"></script>
+</body>
+</html>
